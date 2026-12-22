@@ -1,7 +1,7 @@
 # Requisitos do produto
 
 ## Objetivo
-Melhorar a landing page fornecida para o e-book digital “Sobremesas Fit Simples”, da Mente Lucrativa, deixando-a mais visual, apetitosa, responsiva e envolvente.
+Melhorar a landing page fornecida para o e-book digital “Sobremesas Fit Simples”, da Mente Criativa, deixando-a mais visual, apetitosa, responsiva e envolvente.
 
 ## Requisitos funcionais
 - Manter o conteúdo principal em português brasileiro.

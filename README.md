@@ -1,6 +1,6 @@
 # Sobremesas Fit Simples
 
-Landing page editorial para o e-book da Mente Lucrativa.
+Landing page editorial para o e-book da Mente Criativa.
 
 ## Desenvolvimento
 
