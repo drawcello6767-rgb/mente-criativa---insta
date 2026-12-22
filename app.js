@@ -38,40 +38,22 @@ if (visual && !reduceMotion && window.matchMedia('(pointer:fine)').matches) {
   });
 }
 
-const filterButtons = document.querySelectorAll('[data-filter]');
-const recipeCards = document.querySelectorAll('.recipe-card[data-category]');
-filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('is-active', active);
-      item.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-    recipeCards.forEach((card) => {
-      const shouldShow = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('is-hidden', !shouldShow);
-      if (shouldShow) card.classList.add('is-visible');
-    });
-  });
-});
-
 const modal = document.querySelector('.recipe-modal');
 const modalTitle = document.querySelector('#modal-title');
 const modalDescription = document.querySelector('#modal-description');
 const closeButton = document.querySelector('.modal-close');
 const recipeContent = {
   brownie: {
-    title: 'Brownie de batata-doce',
-    description: 'Textura macia, cacau e um preparo simples para quando bater a vontade de um doce com cara de sobremesa de verdade.'
+    title: 'Sorvete proteico de chocolate',
+    description: 'Uma sobremesa gelada e cremosa feita com banana, cacau e proteína para matar a vontade de chocolate.'
   },
   mousse: {
-    title: 'Mousse de chocolate com abacate',
-    description: 'Cremosa, geladinha e pronta em poucos minutos — uma ideia para transformar ingredientes simples em uma pausa especial.'
+    title: 'Manjar de coco',
+    description: 'Cremoso, delicado e fácil de preparar, com leite de coco e uma textura que combina com qualquer pausa.'
   },
   brigadeiro: {
-    title: 'Brigadeiro fit de banana e pasta de amendoim',
-    description: 'Docinhos de frigideira com sabor de infância e um toque prático para preparar sem forno.'
+    title: 'Pudim de leite',
+    description: 'Clássico, dourado e macio, com caramelo e preparo simples para servir geladinho.'
   }
 };
 
