@@ -44,16 +44,16 @@ const modalDescription = document.querySelector('#modal-description');
 const closeButton = document.querySelector('.modal-close');
 const recipeContent = {
   brownie: {
-    title: 'Sorvete proteico de chocolate',
-    description: 'Uma sobremesa gelada e cremosa feita com banana, cacau e proteína para matar a vontade de chocolate.'
+    title: 'Picolé de amendoim',
+    description: 'Geladinho, cremoso e feito com pasta de amendoim, leite e banana para uma pausa doce e prática.'
   },
   mousse: {
-    title: 'Manjar de coco',
-    description: 'Cremoso, delicado e fácil de preparar, com leite de coco e uma textura que combina com qualquer pausa.'
+    title: 'Brownie fit',
+    description: 'Quadradinhos macios, com chocolate intenso e preparo simples para matar a vontade de doce.'
   },
   brigadeiro: {
-    title: 'Pudim de leite',
-    description: 'Clássico, dourado e macio, com caramelo e preparo simples para servir geladinho.'
+    title: 'Mousse de limão',
+    description: 'Cremosa, refrescante e fácil de preparar, com limão e uma textura leve para servir geladinha.'
   }
 };
 
