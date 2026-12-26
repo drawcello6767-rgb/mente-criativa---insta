@@ -67,3 +67,20 @@
 .recipe-quick-link{border:0;border-bottom:1px solid var(--clay);padding:3px 0;background:transparent;color:var(--clay);font:600 12px/1.2 var(--sans);cursor:pointer}
 .recipe-quick-link:hover{color:var(--green);border-color:var(--green)}
 @media(max-width:600px){.recipe-quick-links{gap:7px 14px}.recipe-quick-link{font-size:11px}}
+
+/* Galeria de sobremesas reais na seção de receitas */
+.recipe-visual-stage{position:relative;min-height:470px;margin:42px 0 8px;isolation:isolate}
+.recipe-visual-stage .floating-dessert{position:absolute;z-index:2;width:245px;margin:0;filter:drop-shadow(0 24px 24px #243b3030);animation:dessertDrift 7s ease-in-out infinite;pointer-events:auto;transition:filter .45s var(--ease),transform .55s var(--ease)}
+.recipe-visual-stage .floating-dessert img{width:100%;height:280px;aspect-ratio:auto;object-fit:cover;border:0;border-radius:28px;background:transparent;box-shadow:0 18px 35px -25px #243b3080;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.recipe-visual-stage .floating-dessert figcaption{margin:11px 0 0 5px;color:var(--green);font:600 15px/1.1 var(--serif);text-align:left;white-space:nowrap}
+.recipe-visual-stage .dessert-one{left:8%;top:78px;transform:rotate(-7deg)}
+.recipe-visual-stage .dessert-two{left:38%;top:4px;width:285px;animation-delay:-2.4s}
+.recipe-visual-stage .dessert-two img{height:330px;border-radius:34px;transform:rotate(4deg)}
+.recipe-visual-stage .dessert-three{right:7%;top:92px;width:225px;animation-delay:-4.7s}
+.recipe-visual-stage .dessert-three img{height:270px;border-radius:26px;transform:rotate(-6deg)}
+.recipe-visual-stage .floating-dessert:hover{z-index:8;filter:drop-shadow(0 30px 35px #243b3050)}
+.recipe-visual-stage .floating-dessert:hover img{transform:scale(1.08) rotate(0deg);box-shadow:0 30px 45px -25px #243b30aa}
+@keyframes dessertDrift{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media(max-width:920px){.recipe-visual-stage{min-height:420px}.recipe-visual-stage .floating-dessert{width:190px}.recipe-visual-stage .floating-dessert img{height:220px}.recipe-visual-stage .dessert-one{left:3%;top:88px}.recipe-visual-stage .dessert-two{left:34%;width:230px;top:12px}.recipe-visual-stage .dessert-two img{height:270px}.recipe-visual-stage .dessert-three{right:2%;top:102px;width:180px}.recipe-visual-stage .dessert-three img{height:215px}}
+@media(max-width:600px){.recipe-visual-stage{min-height:690px;margin-top:28px}.recipe-visual-stage .floating-dessert{width:175px}.recipe-visual-stage .floating-dessert img{height:205px}.recipe-visual-stage .dessert-one{left:2%;top:22px}.recipe-visual-stage .dessert-two{left:auto;right:1%;top:205px;width:195px}.recipe-visual-stage .dessert-two img{height:235px}.recipe-visual-stage .dessert-three{right:auto;left:10%;top:455px;width:185px}.recipe-visual-stage .dessert-three img{height:220px}.recipe-visual-stage .floating-dessert figcaption{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.recipe-visual-stage .floating-dessert{animation:none}.recipe-visual-stage .floating-dessert,.recipe-visual-stage .floating-dessert img{transition:none}}

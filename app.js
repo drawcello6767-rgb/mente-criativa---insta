@@ -25,16 +25,18 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
 
-const visual = document.querySelector('[data-parallax]');
-if (visual && !reduceMotion && window.matchMedia('(pointer:fine)').matches) {
-  visual.addEventListener('pointermove', (event) => {
-    const rect = visual.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    visual.style.transform = `translate(${x * 7}px, ${y * 7}px)`;
-  });
-  visual.addEventListener('pointerleave', () => {
-    visual.style.transform = '';
+const visuals = document.querySelectorAll('[data-parallax]');
+if (!reduceMotion && window.matchMedia('(pointer:fine)').matches) {
+  visuals.forEach((visual) => {
+    visual.addEventListener('pointermove', (event) => {
+      const rect = visual.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      visual.style.transform = `translate(${x * 7}px, ${y * 7}px)`;
+    });
+    visual.addEventListener('pointerleave', () => {
+      visual.style.transform = '';
+    });
   });
 }
 
