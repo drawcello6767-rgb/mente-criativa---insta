@@ -40,29 +40,64 @@ if (!reduceMotion && window.matchMedia('(pointer:fine)').matches) {
   });
 }
 
-/* Inércia de rolagem: as sobremesas acompanham a tela com um pequeno atraso. */
-const inertiaStages = document.querySelectorAll('.recipe-visual-stage');
-if (!reduceMotion && inertiaStages.length) {
-  const inertia = [...inertiaStages].map((stage) => ({ stage, target: 0, current: 0 }));
-  const updateInertiaTargets = () => {
-    inertia.forEach((item) => {
-      const rect = item.stage.getBoundingClientRect();
-      const centerOffset = (window.innerHeight * 0.52 - (rect.top + rect.height * 0.5)) * 0.045;
-      item.target = Math.max(-18, Math.min(18, centerOffset));
-    });
-  };
-  const animateInertia = () => {
-    inertia.forEach((item) => {
-      item.current += (item.target - item.current) * 0.08;
-      item.stage.style.setProperty('--inertia-y', `${item.current.toFixed(2)}px`);
-    });
-    requestAnimationFrame(animateInertia);
-  };
-  window.addEventListener('scroll', updateInertiaTargets, { passive: true });
-  window.addEventListener('resize', updateInertiaTargets);
-  updateInertiaTargets();
-  animateInertia();
+/* Inércia de rolagem adaptada do código enviado: lerp, limite e loop visível. */
+const lerp = (a, b, t) => a + (b - a) * t;
+const limitar = (value, min, max) => Math.max(min, Math.min(max, value));
+
+function progressoNaTela(element) {
+  const rect = element.getBoundingClientRect();
+  const height = window.innerHeight || 800;
+  return limitar((height - rect.top) / (height + rect.height), 0, 1);
 }
+
+function laco(element, passo) {
+  let frame = null;
+  let ativo = false;
+  const rodar = () => {
+    passo();
+    if (ativo) frame = requestAnimationFrame(rodar);
+  };
+  const ligar = () => {
+    if (!ativo) {
+      ativo = true;
+      rodar();
+    }
+  };
+  const desligar = () => {
+    ativo = false;
+    if (frame) cancelAnimationFrame(frame);
+  };
+  const observer = new IntersectionObserver(([entry]) => {
+    entry.isIntersecting ? ligar() : desligar();
+  }, { threshold: 0 });
+  observer.observe(element);
+  return () => {
+    desligar();
+    observer.disconnect();
+  };
+}
+
+window.FX = window.FX || {};
+window.FX.j10 = function (root) {
+  if (reduceMotion) return;
+  root.querySelectorAll('.recipe-visual-stage').forEach((stage) => {
+    let alvo = 0;
+    let atual = 0;
+    const atualizarAlvo = () => {
+      const rect = stage.getBoundingClientRect();
+      const deslocamento = (window.innerHeight * 0.52 - (rect.top + rect.height * 0.5)) * 0.045;
+      alvo = limitar(deslocamento, -18, 18);
+    };
+    window.addEventListener('scroll', atualizarAlvo, { passive: true });
+    window.addEventListener('resize', atualizarAlvo);
+    atualizarAlvo();
+    laco(stage, () => {
+      atual = lerp(atual, alvo, 0.08);
+      stage.style.setProperty('--inertia-y', `${atual.toFixed(2)}px`);
+    });
+  });
+};
+window.FX.j10(document);
 
 const modal = document.querySelector('.recipe-modal');
 const modalTitle = document.querySelector('#modal-title');
