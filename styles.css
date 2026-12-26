@@ -88,3 +88,17 @@
 /* Inércia suave inspirada no efeito enviado: acompanha a rolagem sem prender o scroll da página */
 .recipe-visual-stage .floating-dessert{translate:0 var(--inertia-y,0px)}
 @media(prefers-reduced-motion:reduce){.recipe-visual-stage .floating-dessert{translate:0 0}}
+
+/* Narrativa de identificação e transparência da oferta */
+.recognition-list{display:grid;gap:13px;margin:0;padding:0;list-style:none;color:#56705d;font-size:17px;line-height:1.55}
+.recognition-list li{padding-left:22px;position:relative}
+.recognition-list li:before{content:'“';position:absolute;left:0;top:-3px;color:var(--clay);font:600 24px var(--serif)}
+.audience-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:46px}
+.audience-card{display:flex;gap:17px;min-height:210px;padding:26px;border:1px solid var(--line);border-radius:24px;background:var(--cream)}
+.audience-card-no{background:var(--paper-2);border-style:dashed}
+.audience-card .extra-icon{background:var(--sage);color:var(--green)}
+.audience-card-no .extra-icon{background:#eee5d9;color:var(--clay)}
+.audience-card>div>span{color:var(--clay);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.audience-card h3{margin:12px 0 8px;font:600 24px/1.1 var(--serif)}
+.audience-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+@media(max-width:600px){.recognition-list{font-size:15px}.audience-grid{grid-template-columns:1fr;gap:10px;margin-top:32px}.audience-card{min-height:0;padding:20px}.audience-card h3{font-size:21px}}
