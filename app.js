@@ -40,6 +40,30 @@ if (!reduceMotion && window.matchMedia('(pointer:fine)').matches) {
   });
 }
 
+/* Inércia de rolagem: as sobremesas acompanham a tela com um pequeno atraso. */
+const inertiaStages = document.querySelectorAll('.recipe-visual-stage');
+if (!reduceMotion && inertiaStages.length) {
+  const inertia = [...inertiaStages].map((stage) => ({ stage, target: 0, current: 0 }));
+  const updateInertiaTargets = () => {
+    inertia.forEach((item) => {
+      const rect = item.stage.getBoundingClientRect();
+      const centerOffset = (window.innerHeight * 0.52 - (rect.top + rect.height * 0.5)) * 0.045;
+      item.target = Math.max(-18, Math.min(18, centerOffset));
+    });
+  };
+  const animateInertia = () => {
+    inertia.forEach((item) => {
+      item.current += (item.target - item.current) * 0.08;
+      item.stage.style.setProperty('--inertia-y', `${item.current.toFixed(2)}px`);
+    });
+    requestAnimationFrame(animateInertia);
+  };
+  window.addEventListener('scroll', updateInertiaTargets, { passive: true });
+  window.addEventListener('resize', updateInertiaTargets);
+  updateInertiaTargets();
+  animateInertia();
+}
+
 const modal = document.querySelector('.recipe-modal');
 const modalTitle = document.querySelector('#modal-title');
 const modalDescription = document.querySelector('#modal-description');

@@ -84,3 +84,7 @@
 @media(max-width:920px){.recipe-visual-stage{min-height:420px}.recipe-visual-stage .floating-dessert{width:190px}.recipe-visual-stage .floating-dessert img{height:220px}.recipe-visual-stage .dessert-one{left:3%;top:88px}.recipe-visual-stage .dessert-two{left:34%;width:230px;top:12px}.recipe-visual-stage .dessert-two img{height:270px}.recipe-visual-stage .dessert-three{right:2%;top:102px;width:180px}.recipe-visual-stage .dessert-three img{height:215px}}
 @media(max-width:600px){.recipe-visual-stage{min-height:690px;margin-top:28px}.recipe-visual-stage .floating-dessert{width:175px}.recipe-visual-stage .floating-dessert img{height:205px}.recipe-visual-stage .dessert-one{left:2%;top:22px}.recipe-visual-stage .dessert-two{left:auto;right:1%;top:205px;width:195px}.recipe-visual-stage .dessert-two img{height:235px}.recipe-visual-stage .dessert-three{right:auto;left:10%;top:455px;width:185px}.recipe-visual-stage .dessert-three img{height:220px}.recipe-visual-stage .floating-dessert figcaption{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.recipe-visual-stage .floating-dessert{animation:none}.recipe-visual-stage .floating-dessert,.recipe-visual-stage .floating-dessert img{transition:none}}
+
+/* Inércia suave inspirada no efeito enviado: acompanha a rolagem sem prender o scroll da página */
+.recipe-visual-stage .floating-dessert{translate:0 var(--inertia-y,0px)}
+@media(prefers-reduced-motion:reduce){.recipe-visual-stage .floating-dessert{translate:0 0}}
