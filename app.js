@@ -1,14 +1,4 @@
-const progress = document.querySelector('.reading-progress span');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function updateProgress() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-}
-
-window.addEventListener('scroll', updateProgress, { passive: true });
-window.addEventListener('resize', updateProgress);
-updateProgress();
 
 const revealItems = document.querySelectorAll('.reveal');
 if (!reduceMotion && 'IntersectionObserver' in window) {
