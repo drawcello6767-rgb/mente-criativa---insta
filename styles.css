@@ -45,3 +45,25 @@
 @media(max-width:920px){.floating-dessert{width:126px}.dessert-one{left:-24px;top:195px}.dessert-two{right:-18px;top:70px}.dessert-three{right:0;bottom:24px}}
 @media(max-width:600px){.floating-dessert{width:92px}.floating-dessert img{border-width:3px}.floating-dessert figcaption{font-size:9px;margin-top:5px}.dessert-one{left:-8px;top:165px}.dessert-two{right:-4px;top:42px}.dessert-three{right:7px;bottom:18px}.recipe-teaser{display:grid;gap:12px;justify-items:center;margin-top:32px;padding:21px 8px;text-align:center}.recipe-teaser strong{font-size:20px}.recipe-teaser .text-link{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.floating-dessert{animation:none}}
+
+/* Receitas flutuantes no hero — sem cards presos */
+.floating-dessert{position:absolute;z-index:5;width:150px;margin:0;filter:drop-shadow(0 20px 22px #243b3040);animation:dessertFloat 6s ease-in-out infinite;pointer-events:none}
+.floating-dessert img{width:100%;aspect-ratio:1/1;object-fit:cover;border:5px solid var(--cream);border-radius:50%;background:var(--cream);transform:rotate(-7deg)}
+.floating-dessert figcaption{margin-top:8px;color:var(--green);font:600 12px/1.1 var(--serif);text-align:center;white-space:nowrap}
+.dessert-one{left:-34px;top:190px;transform:rotate(-7deg)}
+.dessert-two{right:-26px;top:76px;animation-delay:-2s}
+.dessert-two img{transform:rotate(7deg)}
+.dessert-three{right:10px;bottom:26px;animation-delay:-4s}
+.dessert-three img{transform:rotate(-5deg)}
+.recipe-teaser{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:48px;padding:24px 0;border-top:1px solid #d0c2b3;border-bottom:1px solid #d0c2b3;color:var(--green)}
+.recipe-teaser-kicker{color:var(--clay);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.recipe-teaser strong{font:600 22px/1.15 var(--serif);letter-spacing:-.03em}
+.recipe-teaser .text-link{font-size:12px}
+@keyframes dessertFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@media(max-width:920px){.floating-dessert{width:126px}.dessert-one{left:-24px;top:195px}.dessert-two{right:-18px;top:70px}.dessert-three{right:0;bottom:24px}}
+@media(max-width:600px){.floating-dessert{width:92px}.floating-dessert img{border-width:3px}.floating-dessert figcaption{font-size:9px;margin-top:5px}.dessert-one{left:-8px;top:165px}.dessert-two{right:-4px;top:42px}.dessert-three{right:7px;bottom:18px}.recipe-teaser{display:grid;gap:12px;justify-items:center;margin-top:32px;padding:21px 8px;text-align:center}.recipe-teaser strong{font-size:20px}.recipe-teaser .text-link{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.floating-dessert{animation:none}}
+.recipe-quick-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%}
+.recipe-quick-link{border:0;border-bottom:1px solid var(--clay);padding:3px 0;background:transparent;color:var(--clay);font:600 12px/1.2 var(--sans);cursor:pointer}
+.recipe-quick-link:hover{color:var(--green);border-color:var(--green)}
+@media(max-width:600px){.recipe-quick-links{gap:7px 14px}.recipe-quick-link{font-size:11px}}
