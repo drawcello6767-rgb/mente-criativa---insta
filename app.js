@@ -44,16 +44,16 @@ const modalDescription = document.querySelector('#modal-description');
 const closeButton = document.querySelector('.modal-close');
 const recipeContent = {
   brownie: {
-    title: 'Picolé de amendoim',
-    description: 'Geladinho, cremoso e feito com pasta de amendoim, leite e banana para uma pausa doce e prática.'
+    title: 'Brigadeirão fit',
+    description: 'Cremoso, chocolatudo e prático, com uma finalização especial para matar a vontade de doce.'
   },
   mousse: {
-    title: 'Brownie fit',
-    description: 'Quadradinhos macios, com chocolate intenso e preparo simples para matar a vontade de doce.'
+    title: 'Sorvete de abacaxi',
+    description: 'Gelado, cremoso e refrescante, feito com fruta e poucos ingredientes para uma pausa deliciosa.'
   },
   brigadeiro: {
-    title: 'Mousse de limão',
-    description: 'Cremosa, refrescante e fácil de preparar, com limão e uma textura leve para servir geladinha.'
+    title: 'Mini banoffee',
+    description: 'Camadas de banana, creme e farofa crocante em porções práticas para servir e aproveitar.'
   }
 };
 
