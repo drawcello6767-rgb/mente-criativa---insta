@@ -4,7 +4,7 @@
 - Site estático de uma página servido por `python3 -m http.server` na porta 3000.
 - `index.html` contém a estrutura semântica e o conteúdo editorial.
 - `styles.css` concentra tokens de marca, layout responsivo, estados de interação e animações.
-- `app.js` controla progresso de leitura, entradas por IntersectionObserver, filtros de receitas, modal de detalhes e pequenos efeitos de movimento.
+- app.js controla entradas por IntersectionObserver, modal de detalhes e pequenos efeitos de movimento.
 - `public/manus-routes.json` declara a rota única `/` para o Webdev.
 - Não há autenticação, banco de dados, servidor de aplicação ou dados persistentes.
 
@@ -21,21 +21,20 @@ Editorial culinário contemporâneo: uma landing page que mistura página de rev
 O verde profundo ancora a promessa de leveza e cuidado; os neutros creme e areia evocam papel e cozinha; terracota e pêssego funcionam como sinais de sabor, calor e ação.
 
 ## Layout Paradigm
-Composição assimétrica em faixas largas, com hero dividido entre narrativa e imagem, cards que parecem recortes de um livro e uma fita horizontal de prova social. A página alterna zonas de concentração e zonas de respiro, evitando a sensação de painel corporativo.
+Composição editorial em faixas largas, inspirada em landing pages de produto: cabeçalho discreto, hero dividido entre fotografia e mensagem, blocos de benefícios com imagens grandes, etapas curtas, FAQ em lista e oferta objetiva. A referência orienta o ritmo e o respiro, mas toda copy e imagem continuam sendo da Mente Criativa.
 
 ## Signature Elements
-- Selo circular “20 receitas” com flutuação suave.
-- Pequenos marcadores em formato de etiqueta para categorias e tempo de preparo.
-- Linhas orgânicas, recortes de papel e grãos de textura no fundo para reforçar a sensação editorial.
+- Capa do e-book sobreposta à foto principal do hero.
+- Cards fotográficos com cantos moderados para mostrar as categorias sem aparência de painel.
+- Alternância de faixas creme, areia e verde para separar descoberta, conteúdo, oferta e rodapé.
 
 ## Interaction Philosophy
 Cada interação deve orientar, não distrair: hover desloca cards poucos pixels, filtros mudam a seleção com feedback claro e o modal abre para aprofundar uma receita sem tirar a pessoa da página.
 
 ## Animation
 - Entrada dos blocos por fade-up escalonado ao entrar na viewport.
-- Hero com movimento de parallax leve no mouse e selo flutuante contínuo.
+- Hero com movimento de parallax leve no mouse e ampliação discreta das fotos.
 - Imagens ampliam sutilmente no hover; botões têm deslocamento curto e sombra mais presente.
-- Progresso de leitura fixo no topo.
 - Respeitar `prefers-reduced-motion` e remover transformações contínuas quando solicitado.
 
 ## Typography System
@@ -54,7 +53,7 @@ Frases diretas, calorosas e sensoriais; CTAs convidam em vez de pressionar.
 - “Escolha uma ideia, separe o básico e deixe o momento acontecer.”
 
 ## Wordmark & Logo
-Marca composta por um monograma “ML” dentro de um quadrado arredondado que lembra uma etiqueta de despensa; o símbolo aparece como uma pequena etiqueta verde antes do nome.
+Marca composta por um monograma “M” dentro de um quadrado arredondado, acompanhado do nome Mente Criativa e do subtítulo do e-book.
 
 ## Signature Brand Color
 Verde folha profunda `#244438`, usado como cor proprietária de confiança e contraste.

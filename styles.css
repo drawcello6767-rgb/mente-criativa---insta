@@ -102,3 +102,63 @@
 .audience-card h3{margin:12px 0 8px;font:600 24px/1.1 var(--serif)}
 .audience-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
 @media(max-width:600px){.recognition-list{font-size:15px}.audience-grid{grid-template-columns:1fr;gap:10px;margin-top:32px}.audience-card{min-height:0;padding:20px}.audience-card h3{font-size:21px}}
+
+
+/* Adaptação editorial inspirada na referência: mais respiro, menos elementos decorativos e foco no conteúdo. */
+.site-header{min-height:74px;background:var(--paper-2);border-bottom:1px solid #e3ddd1}
+.hero{min-height:calc(100vh - 74px);padding:38px 0 88px;grid-template-columns:1.06fr .94fr;gap:72px;background:var(--paper-2)}
+.hero-copy{order:2;padding-right:2vw}
+.hero-visual{order:1;min-height:560px}
+.hero h1{max-width:10ch;font-size:clamp(3rem,5.5vw,5.8rem);letter-spacing:-.075em}
+.hero-lead{max-width:520px;font-size:16px}
+.hero-proof{gap:10px 20px;margin-top:25px}
+.hero-image-wrap{width:min(100%,620px);aspect-ratio:1.08/1;border-radius:24px;transform:none;box-shadow:0 24px 70px -42px #243b3075}
+.hero-image-wrap img{transform:scale(1.02)}
+.hero-image-wrap:hover img{transform:scale(1.06)}
+.book-peek.book-cover{left:auto;right:-18px;top:auto;bottom:42px;width:150px;border-width:5px;border-radius:12px;transform:rotate(5deg)}
+.book-peek.book-cover:hover{transform:rotate(2deg) translateY(-5px)}
+.visual-orbit,.recipe-badge,.floating-note{display:none}
+.content-section{padding:104px 0;background:var(--paper-2)}
+.section-intro{max-width:760px}
+.section-intro h2,.featured-heading h2,.extras-heading h2,.how-heading h2,.offer-content h2,.faq-intro h2{font-family:var(--sans);font-weight:600;letter-spacing:-.065em}
+.category-list{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.category-card-photo{min-height:0;padding:0;border-radius:18px;overflow:hidden;background:var(--cream);border:1px solid #e2ddd3}
+.category-card-photo:after{display:none}
+.category-card-photo>img{width:100%;height:245px;object-fit:cover;transition:transform .7s var(--ease)}
+.category-card-photo:hover>img{transform:scale(1.045)}
+.category-card-body{position:relative;padding:21px 22px 24px}
+.category-card-body .category-no{top:23px;right:22px;color:#9aa49b;font-size:14px}
+.category-card-body h3{margin:0 40px 8px 0;font-family:var(--sans);font-size:19px;letter-spacing:-.035em}
+.category-card-body p{max-width:none;color:var(--muted);font-size:13px;line-height:1.65}
+.featured-section{padding:102px 0 112px;background:var(--sand)}
+.featured-heading{align-items:start}
+.featured-heading>p{max-width:340px}
+.recipe-visual-stage{min-height:410px;margin-top:38px}
+.recipe-visual-stage .floating-dessert{width:29%;}
+.recipe-visual-stage .floating-dessert img{height:260px;border-radius:20px;box-shadow:0 18px 35px -25px #243b3080}
+.recipe-visual-stage .dessert-one{left:0;top:48px;transform:rotate(-2deg)}
+.recipe-visual-stage .dessert-two{left:35.5%;top:0;width:29%;}
+.recipe-visual-stage .dessert-two img{height:300px;transform:none;border-radius:20px}
+.recipe-visual-stage .dessert-three{right:0;top:48px;width:29%;}
+.recipe-visual-stage .dessert-three img{height:260px;transform:none;border-radius:20px}
+.recipe-visual-stage .floating-dessert figcaption{font-family:var(--sans);font-size:14px}
+.extras-section{padding:104px 0;background:var(--paper-2)}
+.audience-grid{grid-template-columns:repeat(2,1fr);gap:18px;margin-top:42px}
+.audience-card{min-height:190px;border-radius:18px;background:var(--cream)}
+.how-section{padding:104px 0;background:var(--sage)}
+.steps-grid{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}
+.step-card{min-height:200px;border-radius:18px;background:var(--paper-2)}
+.step-card h3{font-family:var(--sans);font-size:18px}
+.offer-section{padding:104px 0;background:var(--paper-2)}
+.offer-card{border-radius:22px;padding:52px 56px;background:var(--cream)}
+.faq-section{padding:104px 0;background:var(--sand)}
+.faq-item{border:0;border-bottom:1px solid #d6cec1;border-radius:0;background:transparent;padding:19px 0}
+.faq-item[open]{box-shadow:none;border-color:#c5b9aa}
+.faq-item summary{font-family:var(--sans);font-size:17px}
+.faq-item summary span{background:transparent;border:1px solid #cfc5b9}
+.site-footer{padding-top:48px;background:var(--green);color:var(--paper-2);border-top:0}
+.footer-row{border-bottom-color:#ffffff2b}
+.footer-row span,.legal{color:#ffffffa8}
+.footer-row>a{color:var(--peach)}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:38px}.hero-copy{order:1;padding-right:0}.hero-visual{order:2}.category-list{grid-template-columns:repeat(3,1fr);gap:12px}.category-card-photo>img{height:190px}.steps-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.hero{padding:30px 0 72px}.hero h1{font-size:clamp(2.8rem,13vw,4.2rem)}.hero-visual{min-height:390px}.hero-image-wrap{width:100%;aspect-ratio:1/1}.book-peek.book-cover{right:-4px;bottom:20px;width:118px}.content-section,.featured-section,.extras-section,.how-section,.offer-section,.faq-section{padding:74px 0}.category-list{grid-template-columns:1fr;gap:14px;margin-top:32px}.category-card-photo{display:grid;grid-template-columns:38% 62%;align-items:stretch}.category-card-photo>img{height:100%;min-height:148px}.category-card-body{padding:18px 16px}.category-card-body h3{font-size:17px}.category-card-body p{font-size:12px}.recipe-visual-stage{min-height:660px}.recipe-visual-stage .floating-dessert{width:48%}.recipe-visual-stage .floating-dessert img{height:190px}.recipe-visual-stage .dessert-one{left:0;top:20px}.recipe-visual-stage .dessert-two{left:auto;right:0;top:190px;width:48%}.recipe-visual-stage .dessert-two img{height:215px}.recipe-visual-stage .dessert-three{left:12%;right:auto;top:445px;width:48%}.recipe-visual-stage .dessert-three img{height:200px}.audience-grid{grid-template-columns:1fr}.offer-card{padding:30px 22px}.site-footer{padding-top:38px}}

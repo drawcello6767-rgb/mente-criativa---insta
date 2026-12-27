@@ -17,7 +17,7 @@ Melhorar a landing page fornecida para o e-book digital “Sobremesas Fit Simple
 - Direção editorial acolhedora, baseada em verde-sálvia, creme, terracota e pêssego.
 - Imagens apetitosas de sobremesas com composição de fotografia de livro de receitas.
 - Tipografia serifada expressiva para títulos e sans-serif limpa para interface.
-- Animações de entrada, hover, flutuação do selo e progresso de leitura.
+- Animações de entrada, hover e movimento sutil nas imagens, sem barra de progresso ou elementos decorativos excessivos.
 - Layout responsivo para desktop, tablet e celular.
 - Não usar imagens como substitutas de texto essencial.
 
